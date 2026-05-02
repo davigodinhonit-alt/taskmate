@@ -1,0 +1,161 @@
+/* ════════════════════════════════════════════════════════
+   TaskMate — Warm Energetic Market Premium Layer
+   Direção: trust-building, vibrant, energetic marketplace
+   ════════════════════════════════════════════════════════ */
+
+/* ─── Blue → gold scroll progress bar ─── */
+#px-tm-bar {
+  position: fixed; top: 0; left: 0;
+  height: 3px; width: 0%;
+  background: linear-gradient(90deg, #0C1A4B, #2563EB 45%, #F59E0B);
+  z-index: 9999; pointer-events: none;
+  transition: width 80ms linear;
+}
+
+/* ─── Hero stats: tabular numbers for counter animation ─── */
+.h-stat-n {
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease;
+}
+
+/* ─── Hero h-cards: entrance stagger (JS adds .px-stagger) ─── */
+.hero-cards.px-stagger .h-card {
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+  transition: opacity 0.5s cubic-bezier(0.16,1,0.3,1),
+              transform 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.hero-cards.px-stagger .h-card:nth-child(1) { transition-delay: 0.55s; }
+.hero-cards.px-stagger .h-card:nth-child(2) { transition-delay: 0.70s; }
+.hero-cards.px-stagger .h-card:nth-child(3) { transition-delay: 0.85s; }
+.hero-cards.px-stagger.px-visible .h-card {
+  opacity: 1; transform: none;
+}
+
+/* ─── Service cards: stagger ─── */
+.services-grid.px-stagger .svc-card {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.48s ease, transform 0.48s ease;
+}
+.services-grid.px-stagger .svc-card:nth-child(1)  { transition-delay: 0.00s; }
+.services-grid.px-stagger .svc-card:nth-child(2)  { transition-delay: 0.07s; }
+.services-grid.px-stagger .svc-card:nth-child(3)  { transition-delay: 0.14s; }
+.services-grid.px-stagger .svc-card:nth-child(4)  { transition-delay: 0.21s; }
+.services-grid.px-stagger .svc-card:nth-child(5)  { transition-delay: 0.28s; }
+.services-grid.px-stagger .svc-card:nth-child(6)  { transition-delay: 0.35s; }
+.services-grid.px-stagger .svc-card:nth-child(7)  { transition-delay: 0.42s; }
+.services-grid.px-stagger .svc-card:nth-child(8)  { transition-delay: 0.49s; }
+.services-grid.px-stagger.px-visible .svc-card {
+  opacity: 1; transform: none;
+}
+
+/* ─── Tasker cards: stagger + scale ─── */
+.taskers-grid.px-stagger .t-card {
+  opacity: 0; transform: translateY(20px) scale(0.97);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.taskers-grid.px-stagger .t-card:nth-child(1) { transition-delay: 0.00s; }
+.taskers-grid.px-stagger .t-card:nth-child(2) { transition-delay: 0.10s; }
+.taskers-grid.px-stagger .t-card:nth-child(3) { transition-delay: 0.20s; }
+.taskers-grid.px-stagger .t-card:nth-child(4) { transition-delay: 0.30s; }
+.taskers-grid.px-stagger.px-visible .t-card {
+  opacity: 1; transform: none;
+}
+
+/* ─── Testimonials: stagger ─── */
+.testi-grid.px-stagger > * {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.testi-grid.px-stagger > *:nth-child(1) { transition-delay: 0.00s; }
+.testi-grid.px-stagger > *:nth-child(2) { transition-delay: 0.12s; }
+.testi-grid.px-stagger > *:nth-child(3) { transition-delay: 0.24s; }
+.testi-grid.px-stagger.px-visible > * {
+  opacity: 1; transform: none;
+}
+
+/* ─── Stats band: counter numbers ─── */
+.stats-inner .stat-n,
+.stats-inner [class*="stat-n"],
+.stats-inner strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Buttons: warm shimmer ─── */
+.btn-hero-fill,
+.btn-hero-gold,
+.btn-solid,
+.btn-book {
+  position: relative; overflow: hidden;
+}
+.btn-hero-fill::before,
+.btn-hero-gold::before,
+.btn-solid::before,
+.btn-book::before {
+  content: '';
+  position: absolute; top: 0; left: -120%;
+  width: 55%; height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none; z-index: 1;
+}
+.btn-hero-fill:hover::before,
+.btn-hero-gold:hover::before,
+.btn-solid:hover::before,
+.btn-book:hover::before {
+  animation: px-tm-shimmer 0.55s ease forwards;
+}
+@keyframes px-tm-shimmer {
+  to { left: 165%; }
+}
+
+/* ─── svc-card: vibrant hover lift ─── */
+.svc-card {
+  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1),
+              box-shadow 0.3s ease !important;
+}
+.svc-card:hover {
+  transform: translateY(-6px) scale(1.02) !important;
+  box-shadow: 0 16px 48px rgba(37,99,235,0.14),
+              0 4px 16px rgba(0,0,0,0.08) !important;
+}
+
+/* ─── t-card: premium hover ─── */
+.t-card {
+  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1),
+              box-shadow 0.3s ease !important;
+}
+.t-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 12px 36px rgba(37,99,235,0.12),
+              0 0 0 1.5px rgba(37,99,235,0.15) !important;
+}
+
+/* ─── Stats band: number glow on reveal ─── */
+.stats-inner.px-counted .h-stat-n,
+.stats-inner.px-counted [class*="stat"] {
+  animation: px-tm-pop 0.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes px-tm-pop {
+  from { transform: scale(0.85); opacity: 0.4; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* ─── Navbar: glass blur on scroll ─── */
+nav.px-scrolled {
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  background: rgba(255,255,255,0.92) !important;
+  box-shadow: 0 1px 0 rgba(37,99,235,0.1),
+              0 4px 24px rgba(0,0,0,0.06) !important;
+}
+
+/* ─── Trust split / badge items: slide in ─── */
+.trust-split.px-in > *,
+[class*="trust"] .px-in {
+  animation: px-tm-slide-up 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes px-tm-slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
